@@ -1,0 +1,23 @@
+[package]
+name = "clackster"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "clackster"
+path = "src/bin/client.rs"
+
+[[bin]]
+name = "clacksterd"
+path = "src/bin/server.rs"
+
+[dependencies]
+axum = "0.8"
+bollard = "0.19"
+clap = { version = "4.6.0", features = ["derive"] }
+reqwest = { version = "0.12", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["full"] }
+toml = "0.8"

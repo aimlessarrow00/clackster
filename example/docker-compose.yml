@@ -1,0 +1,43 @@
+services:
+  api0:
+    image: testapp
+    ports:
+      - "8080:8080"
+    environment:
+      APP_VERSION: "1"
+    labels:
+      clackster.role: "api"
+      clackster.deploy: "blue-green"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+  api1:
+    image: testapp
+    ports:
+      - "8080:8080"
+    environment:
+      APP_VERSION: "1"
+    labels:
+      clackster.role: "api"
+      clackster.deploy: "blue-green"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+  api2:
+    image: testapp
+    ports:
+      - "8080:8080"
+    environment:
+      APP_VERSION: "1"
+    labels:
+      clackster.role: "api"
+      clackster.deploy: "blue-green"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
